@@ -9,35 +9,56 @@ export class PokeAPI {
   }
 
   async fetchLocations(pageURL?: string): Promise<ShallowLocations> {
-    const url = pageURL ? pageURL : PokeAPI.baseURL + "/location-area";
+    const url = pageURL || `${PokeAPI.baseURL}/location-area`;
+
     const cachedEntry = this.pokecache.get(url);
     if (cachedEntry != undefined) {
       return cachedEntry.val as ShallowLocations;
     }
-    const response = await fetch(url, {
-      method: "GET",
-      mode: "cors",
-      headers: {
-        "Content-Type": "application/json",
-      },
-    });
 
-    const locations = response.json();
-    this.pokecache.add(url, locations);
-    return locations;
+    try {
+      const response = await fetch(url, {
+        method: "GET",
+        mode: "cors",
+        headers: {
+          "Content-Type": "application/json",
+        },
+      });
+
+      const locations = response.json();
+      this.pokecache.add(url, locations);
+      return locations;
+    } catch (e) {
+      throw new Error(`Error fetching locations: ${(e as Error).message}`);
+    }
+
   }
 
   async fetchLocation(locationName: string): Promise<Location> {
-    const url = PokeAPI.baseURL + "https://pokeapi.co/api/v2/location-area/" + locationName;
+    const url = `${PokeAPI.baseURL}/location-area/${locationName}`;
 
-    const response = await fetch(url, {
-      method: "GET",
-      mode: "cors",
-      headers: {
-        "Content-Type": "application/json",
-      },
-    });
-    return response.json();
+    const cachedEntry = this.pokecache.get(url);
+    if (cachedEntry != undefined) {
+      return cachedEntry.val as Location;
+    }
+
+    try {
+      const response = await fetch(url, {
+        method: "GET",
+        mode: "cors",
+        headers: {
+          "Content-Type": "application/json",
+        },
+      });
+
+      const location = await response.json();
+      this.pokecache.add(url, location);
+      return location;
+    } catch (e) {
+      throw new Error(
+        `Error fetching location '${locationName}': ${(e as Error).message}`,
+      );
+    }
   }
 }
 
