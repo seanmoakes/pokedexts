@@ -18,19 +18,3 @@ export async function commandCatch(state: State, ...args: string[]) {
     console.log(`${name} escaped!`);
   }
 }
-// name := args[0]
-// pokemon, err := cfg.pokeapiClient.GetPokemon(name)
-// if err != nil {
-// 	return err
-// }
-//
-// res := rand.Intn(pokemon.BaseExperience)
-//
-// fmt.Printf("Throwing a Pokeball at %s...\n", name)
-// if res > 40 {
-// 	fmt.Printf("%s escaped!\n", name)
-// 	return nil
-// }
-//
-// fmt.Printf("%s was caught!\n", name)
-// fmt.Println("You may now inspect it with the inspect command.")
