@@ -2,9 +2,11 @@ import { Cache } from "./pokecache.js";
 
 export class PokeAPI {
   private static readonly baseURL = "https://pokeapi.co/api/v2";
-  pokecache: Cache = new Cache(10_000);
+  pokecache: Cache;
 
-  constructor() { }
+  constructor(cacheInterval: number) {
+    this.pokecache = new Cache(cacheInterval);
+  }
 
   async fetchLocations(pageURL?: string): Promise<ShallowLocations> {
     const url = pageURL ? pageURL : PokeAPI.baseURL + "/location-area";
