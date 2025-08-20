@@ -1,0 +1,32 @@
+import { createInterface, type Interface } from "readline";
+import { getCommands } from "./commands.js";
+import { } from "module";
+import { PokeAPI } from "./pokeapi.js";
+
+export type State = {
+  rl: Interface;
+  commands: Record<string, CLICommand>;
+  nextLocationsURL: string;
+  prevLocationsURL?: string;
+  pokeAPI: PokeAPI;
+};
+
+export type CLICommand = {
+  name: string;
+  description: string;
+  callback: (state: State) => Promise<void>;
+};
+
+export function initState(): State {
+  const state = {
+    rl: createInterface({
+      input: process.stdin,
+      output: process.stdout,
+      prompt: "Pokedex > ",
+    }),
+    commands: getCommands(),
+    nextLocationsURL: "",
+    pokeAPI: new PokeAPI(),
+  };
+  return state;
+}
